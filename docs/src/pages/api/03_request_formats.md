@@ -17,18 +17,24 @@ const { data: prDiff } = await octokit.rest.pulls.get({
 });
 ```
 
-The [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) interface can be used to abort one or more requests as and when desired. When the request is initiated, an [AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) instance can be passed as an option inside the request's options object.
+To cancel a request, pass the [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)'s signal as `request.signal` and call `controller.abort()` when you want to cancel it. This example aborts a request that is still waiting for response headers after five seconds.
 
 ```js
 const controller = new AbortController();
-const { data: prDiff } = await octokit.rest.pulls.get({
-  owner: "octokit",
-  repo: "rest.js",
-  pull_number: 1278,
-  request: {
-    signal: controller.signal,
-  },
-});
+const timeout = setTimeout(() => controller.abort(), 5_000);
+
+try {
+  await octokit.rest.pulls.get({
+    owner: "octokit",
+    repo: "rest.js",
+    pull_number: 1278,
+    request: {
+      signal: controller.signal,
+    },
+  });
+} finally {
+  clearTimeout(timeout);
+}
 ```
 
-Use `controller.abort()` to abort the request when desired.
+With the default Fetch implementation, calling `controller.abort()` while waiting for response headers causes the request promise to reject with an `AbortError`.
