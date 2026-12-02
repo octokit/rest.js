@@ -108,7 +108,7 @@ For example, the endpoint options shown above would result in
 
 Using **⑦ request options**, a **⑧ request** is sent to the GitHub REST API. The **⑩ response** is returned to the user.
 
-Requests are sent using [`@octokit/request`](https://github.com/octokit/request.js). It's using the native fetch method in the browsers and [node-fetch](https://github.com/bitinn/node-fetch) in other environments.
+[`@octokit/request`](https://github.com/octokit/request.js) sends requests using the runtime's global `fetch` by default. You can provide a custom Fetch implementation with `request.fetch`.
 
 <a name="hooks"></a>
 

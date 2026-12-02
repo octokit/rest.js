@@ -54,14 +54,6 @@ Setting a user agent [is required](https://docs.github.com/en/rest/overview/reso
   userAgent: 'myApp v1.2.3',
 ```
 
-API Previews can be enabled globally by setting the `previews` option. They can be set per-request as well.
-
-Learn more about [API Previews](#previews).
-
-```js
-  previews: ['jean-grey', 'symmetra'],
-```
-
 A default time zone can be enabled by setting the `timeZone` option.
 
 ```js
@@ -86,19 +78,11 @@ Learn more about [logging](#logging) and [debugging](#debug).
     info: () => {},
     warn: console.warn,
     error: console.error
-  },
-```
-
-Custom request options can be passed as `request.*` options. See [`@octokit/request`](https://www.npmjs.com/package/@octokit/request#octokitrequest) options. The same options can be passed to each endpoint request method.
-
-```js
-  request: {
-    agent: undefined,
-    fetch: undefined,
-    timeout: 0
   }
 })
 ```
+
+Octokit uses the runtime's global `fetch` by default. To use your own Fetch implementation, set `request.fetch` when creating an Octokit instance or calling an individual endpoint. See [`@octokit/request`](https://github.com/octokit/request.js) for more request options.
 
 Most of GitHub’s REST API endpoints have matching methods. All endpoint methods are asynchronous, in order to use `await` in the code examples, we wrap them into an anonymous async function.
 

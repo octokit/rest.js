@@ -10,7 +10,7 @@ Object.assign(octokit.foo, {
     method: "PATCH",
     url: "/repos/{owner}/{repo}/foo",
     headers: {
-      accept: "application/vnd.github.foo-bar-preview+json",
+      accept: "application/vnd.github+json",
     },
     params: {
       owner: {
