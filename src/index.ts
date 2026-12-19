@@ -23,3 +23,5 @@ export const Octokit: typeof Core &
 );
 
 export type Octokit = InstanceType<typeof Octokit>;
+
+export { reviewCommentTargets } from "./review-comment-targets.js";

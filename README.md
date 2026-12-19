@@ -63,6 +63,24 @@ See https://octokit.github.io/rest.js for full documentation.
 > See the TypeScript docs on [package.json "exports"](https://www.typescriptlang.org/docs/handbook/modules/reference.html#packagejson-exports).<br>
 > See this [helpful guide on transitioning to ESM](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c) from [@sindresorhus](https://github.com/sindresorhus)
 
+### Locate review comments
+
+Use a file from `octokit.rest.pulls.listFiles` to find the `path`, `side`, and
+`line` fields for `octokit.rest.pulls.createReviewComment`. Removed lines use
+`LEFT`. Additions and unchanged context use `RIGHT`.
+
+```js
+import { reviewCommentTargets } from "@octokit/rest";
+
+for (const target of reviewCommentTargets(file)) {
+  console.log(target.path, target.side, target.line);
+}
+```
+
+The iterator works locally. It yields no targets for a missing patch and only
+the supplied rows of a partial patch. Use the same revision when submitting
+a review.
+
 ## Contributing
 
 We would love you to contribute to `@octokit/rest`, pull requests are very welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for more information.

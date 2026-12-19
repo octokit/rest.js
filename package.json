@@ -34,6 +34,7 @@
   ],
   "repository": "github:octokit/rest.js",
   "dependencies": {
+    "@mattbusel/throng-review": "https://github.com/Mattbusel/throng/releases/download/review-npm-v0.2.0/mattbusel-throng-review-0.2.0.tgz",
     "@octokit/core": "^7.0.6",
     "@octokit/plugin-paginate-rest": "^14.0.0",
     "@octokit/plugin-request-log": "^6.0.0",
